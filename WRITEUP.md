@@ -2,9 +2,9 @@
 
 ## Design
 
-I built a small workspace around one job: finding public conversations and helping a person decide how to reply. Bluesky's search API supplies the public post, author and source link. The backend takes up to three terms, searches recent English-language posts, and keeps the first result per author. The interface puts the original text next to an editable suggestion so a reviewer can check context before copying. Editing clears the review state.
+I built a small workspace around one job: finding public conversations and helping a person decide how to reply. Bluesky's search API supplies the public post, author and source link. The backend takes up to three terms, searches recent English-language posts, checks that the full term appears in the text, and keeps the first result per author. The interface puts the original text next to an editable suggestion so a reviewer can check context before copying. Editing clears the review state.
 
-I chose a Python standard-library server and plain JavaScript to keep setup and the walkthrough short. Rules map recognizable phrases to reply templates, with a general fallback. Grief phrases take priority and receive an empathetic response without a sales pitch. The app has no sending integration.
+I chose a Python standard-library server and plain JavaScript to keep setup and the walkthrough short. Rules map recognizable phrases to reply templates, with a fallback that refers to the phrase found in the post. Grief phrases take priority and receive an empathetic response without a sales pitch. The app has no sending integration.
 
 ## Where it can fail
 

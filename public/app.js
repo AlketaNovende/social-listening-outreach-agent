@@ -28,7 +28,7 @@ function renderCard(result) {
   approve.addEventListener('click', () => {
     copy.disabled = false;
     approve.disabled = true;
-    feedback.textContent = 'Reviewed';
+    feedback.textContent = 'Ready to copy';
   });
   copy.addEventListener('click', async () => {
     try {
