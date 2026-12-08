@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Listening · Outreach workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap brand"><span class="mark" aria-hidden="true">◎</span> Social Listening <span class="source">Bluesky</span></div></header>
+  <main class="wrap">
+    <h1>Outreach workspace</h1>
+    <p class="intro">Find public conversations and review a suggested reply in context.</p>
+    <form id="search-form">
+      <label for="query">Keywords or hashtags</label>
+      <div class="search-row">
+        <input id="query" name="q" type="search" placeholder="first home, #newbaby" required maxlength="246" aria-describedby="query-help">
+        <button type="submit">Search posts</button>
+      </div>
+      <p id="query-help">Enter up to three search terms, separated by commas.</p>
+    </form>
+    <section aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Conversations</h2><span id="count"></span></div>
+      <p id="status" role="status">Search Bluesky to start reviewing conversations.</p>
+      <div id="results"></div>
+    </section>
+  </main>
+  <template id="result-card">
+    <article class="card">
+      <div class="post">
+        <h3></h3>
+        <p class="handle"></p>
+        <p class="post-text"></p>
+        <a class="original" target="_blank" rel="noopener noreferrer">View original post ↗</a>
+      </div>
+      <div class="review">
+        <p class="topic"></p>
+        <label>Suggested reply<textarea rows="4" spellcheck="true"></textarea></label>
+        <div class="review-actions">
+          <button class="approve" type="button">Mark reviewed</button>
+          <button class="copy" type="button" disabled>Copy reply</button>
+          <span class="review-status" role="status"></span>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
