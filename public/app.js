@@ -19,6 +19,12 @@ function renderCard(result) {
   const copy = card.querySelector('.copy');
   const feedback = card.querySelector('.review-status');
   draft.value = result.draft;
+  approve.disabled = !draft.value.trim();
+  if (!draft.value) {
+    draft.placeholder = 'Write a reply based on this post.';
+    card.querySelector('.review-help').textContent =
+      'No reliable suggestion. Read the post and write a reply if appropriate.';
+  }
 
   draft.addEventListener('input', () => {
     approve.disabled = !draft.value.trim();
